@@ -56,12 +56,16 @@ export default function Home() {
         throw new Error(data.error || 'Failed to generate dream painting');
       }
 
+      console.log('API Response:', data);
+
       const newArtwork: DreamArtwork = {
         id: Date.now().toString(),
         imageUrl: data.imageUrl,
         dreamText: data.dreamText,
         timestamp: data.timestamp,
       };
+
+      console.log('New artwork created:', newArtwork);
 
       setArtworks([newArtwork, ...artworks]);
       setDreamText('');
@@ -77,7 +81,7 @@ export default function Home() {
       <div className="min-h-screen bg-white text-[#1f2328] font-sans">
         <Header />
         <RepoMeta />
-        
+
         <main className="container mx-auto py-6 flex flex-col md:flex-row gap-8">
           <div className="flex-grow order-2 md:order-1">
             <FileExplorer />
@@ -108,7 +112,7 @@ export default function Home() {
   return (
     <div className="min-h-screen dream-gradient relative overflow-hidden font-sans">
       <DreamCanvas />
-      
+
       {/* View Switcher Toggle */}
       <div className="absolute top-6 right-6 z-50 flex gap-2">
         <Button
